@@ -17,7 +17,7 @@ samples, guidance on mobile development, and a full API reference.
 
 ## Sparkle - Mobile Health App
 
-# A Flutter MVP that lets a user manage their own and a dependent's health in one place. Built for the Zoom My Life assignment. The goal was a tight, working end-to-end experience over feature breadth — so I picked a small feature set and made sure each one actually works rather than stubbing everything out.
+ A Flutter MVP that lets a user manage their own and a dependent's health in one place. Built for the Zoom My Life assignment. The goal was a tight, working end-to-end experience over feature breadth — so I picked a small feature set and made sure each one actually works rather than stubbing everything out.
 
 
 ## Tech Stack
