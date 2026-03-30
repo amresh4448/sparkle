@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "374779253622",
+    "project_id": "sparkle-e3ab8",
+    "storage_bucket": "sparkle-e3ab8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:374779253622:android:5d4842b9a6e35e6b83e057",
+        "android_client_info": {
+          "package_name": "com.zoommylife.sparkle"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBgCe2qfOQ3fDsqc2rBb1WcHW0YrXWSKdg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
