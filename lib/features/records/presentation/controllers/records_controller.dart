@@ -13,14 +13,12 @@ class RecordsController extends GetxController {
 final FirebaseService  _firebaseService  = Get.find<FirebaseService>();
 final RecordRepository _recordRepository = Get.find<RecordRepository>();
 
-  // records list
   final records = <RecordModel>[].obs;
 
   final isLoading      = false.obs;
   final uploadProgress = 0.0.obs;
   final error          = RxnString(); 
 
-  // form controllers
   final titleController    = TextEditingController();
   final providerController = TextEditingController();
   final notesController    = TextEditingController();
@@ -31,14 +29,13 @@ final RecordRepository _recordRepository = Get.find<RecordRepository>();
   final selectedFile     = Rxn<PlatformFile>();
   final isShared         = false.obs;
 
-  // validation errors
   final titleError    = RxnString();
   final providerError = RxnString();
 
   @override
   void onInit() {
     super.onInit(); 
-       loadRecords(); // optional: auto-load on controller init
+       loadRecords(); 
 
   }
 
@@ -50,7 +47,7 @@ final RecordRepository _recordRepository = Get.find<RecordRepository>();
     super.onClose();
   }
 
-  // ── Record list ────────────────────────────────────
+
 
   Future<void> loadRecords() async {
     try {
@@ -82,7 +79,7 @@ final RecordRepository _recordRepository = Get.find<RecordRepository>();
     }
   }
 
-  // ── Add record form ────────────────────────────────
+  //Add record form
 
   void selectCategory(RecordCategory cat) => selectedCategory(cat);
   void selectDate(DateTime date)           => selectedDate(date);
@@ -156,12 +153,12 @@ final RecordRepository _recordRepository = Get.find<RecordRepository>();
         uploadProgress(0.8);
       }
 
-      // ✅ build RecordModel — this is what Firestore needs
+      //build RecordModel — this is what Firestore needs
       final recordModel = RecordModel(
         id:          id,
         title:       titleController.text.trim(),
-        category:    selectedCategory.value.name, // ✅ store as string e.g. "labReport"
-        date:        selectedDate.value,           // ✅ DateTime for RecordModel
+        category:    selectedCategory.value.name,
+        date:        selectedDate.value,      
         provider:    providerController.text.trim(),
         notes:       notesController.text.trim(),
         fileUrl:     fileUrl,
@@ -169,15 +166,15 @@ final RecordRepository _recordRepository = Get.find<RecordRepository>();
         ownerId:     uid,
       );
 
-      // ✅ THIS IS THE MISSING LINE — actually saves to Firestore
+      //THIS IS THE MISSING LINE — actually saves to Firestore
       await _recordRepository.createRecord(uid, recordModel);
 
       uploadProgress(1.0);
 
-      // ✅ reload list so new record appears immediately
+      //reload list so new record appears immediately
       await loadRecords();
 
-      // ✅ reset form fields
+      //reset form fields
       _resetForm();
 
       Get.back();
